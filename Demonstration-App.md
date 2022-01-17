@@ -34,7 +34,7 @@ Package Type (e.g. library, project, metapackage, composer-plugin) []: project
 License []: 
 ```
 
-After setting these composer will ask you if you wish to define your dependencies interactively, enter **yes**. Then search for `aligent/bigcommerce` and select the package.
+After setting these composer will ask you if you wish to define your dependencies interactively, enter **yes**. Then search for `aligent/bigcommerce` and select the package. This will install the BigCommerce V3 API Client into your vendor folder, ready for use in your project.
 
 ```
 Define your dependencies.
@@ -71,7 +71,12 @@ Do you confirm generation [yes]? yes
 
 ```
 
-Once you've confirmed this, and installed the dependencies (either now or later with `composer install`) you're ready to write some code.
+Once you've confirmed this, and installed the dependencies (either now or later with `composer install`) you're ready to write some code. You should now have:
+
+- a `composer.json` file (which defines your project and it's dependencies), 
+- a `composer.lock` file (which defines the specific versions of dependencies that are installed),
+- a `vendor/` directory that contains the downloaded packages, and
+- a `src/` directory that is empty.
 
 
 ## Using the API Client
@@ -136,6 +141,8 @@ $dotenv = Dotenv\Dotenv::createImmutable(getcwd());
 $dotenv->load();
 ```
 
+These two lines load the `Dotenv` class which will read key-value pairs from a ".env" file and put them into the `$_ENV` global array in PHP.
+
 Run the file again with `php src/products.php`. Now we see another error, telling us it could not read any environment files. This is because we haven't defined our `.env` file that it will use to generate environment variables for us. Create a file called **.env** in the project directory. The following is an example, you'll need to update the values with the correct ones for your BigCommerce instance. Note: if you're putting your project in git, make sure to put _ignore_ the .env file!
 
 **.env**
@@ -145,7 +152,7 @@ CLIENT_ID=hrlkjnfdlkjnfdknfdlkdfjnvdfdy
 ACCESS_TOKEN=g0d7i7xnuvj8hdsjfsorh25i255mg0d7i
 ```
 
-Now running the products.php file for the final time, you should get a result!
+Now running the products.php file for the final time, you should get a result! This will be limited by the page size of the request, so if you have more than 250 products don't be alarmed -- that's the default page size!
 
 ```bash
 jarrod.swift:~/test-client $ php8 src/products.php 
