@@ -98,7 +98,7 @@ So if this has worked, now we can go ahead and use the API Client. Update the **
 include __DIR__.'/../vendor/autoload.php';
 
 $client = new BigCommerce\ApiV3\Client(
-    $_ENV['SOURCE_HASH'], $_ENV['SOURCE_CLIENT_ID'], $_ENV['SOURCE_ACCESS_TOKEN']
+    $_ENV['STORE_HASH'], $_ENV['CLIENT_ID'], $_ENV['ACCESS_TOKEN']
 );
 
 $products = $client->catalog()->products()->getAll()->getProducts();
@@ -110,11 +110,11 @@ echo "There were ", count($products), " fetched!", PHP_EOL;
 Run this again, but this time we'll see an error!
 
 ```
-Warning: Undefined array key "SOURCE_HASH" in /app/src/products.php on line 5
+Warning: Undefined array key "STORE_HASH" in /app/src/products.php on line 5
 
-Warning: Undefined array key "SOURCE_CLIENT_ID" in /app/src/products.php on line 5
+Warning: Undefined array key "CLIENT_ID" in /app/src/products.php on line 5
 
-Warning: Undefined array key "SOURCE_ACCESS_TOKEN" in /app/src/products.php on line 5
+Warning: Undefined array key "ACCESS_TOKEN" in /app/src/products.php on line 5
 
 Fatal error: Uncaught TypeError: BigCommerce\ApiV3\BaseApiClient::__construct(): Argument #1 ($storeHash) must be of type string, null given
 ```
@@ -123,4 +123,27 @@ Looks like we need to define our environment variables to access our store!
 
 ## Define Store Credentials
 
-We don't want to store our credentials in a code repo, or hard-code them so it's hard to update in the future, so lets add a library to help us manage this.
+We don't want to store our credentials in a code repo, or hard-code them so it's hard to update in the future, so lets add a library to help us manage this. For this we are going to use [vlucas/phpdotenv](https://github.com/vlucas/phpdotenv).
+
+First, update our dependencies by running `composer require vlucas/phpdotenv` in your project directory. Then we can update the file **src/products.php** and add these two lines after the _include_ line.
+
+```php
+$dotenv = Dotenv\Dotenv::createImmutable(getcwd());
+$dotenv->load();
+```
+
+Run the file again with `php src/products.php`. Now we see another error, telling us it could not read any environment files. This is because we haven't defined our `.env` file that it will use to generate environment variables for us. Create a file called **.env** in the project directory. The following is an example, you'll need to update the values with the correct ones for your BigCommerce instance. Note: if you're putting your project in git, make sure to put _ignore_ the .env file!
+
+**.env**
+```
+STORE_HASH=ysab9vwhnt
+CLIENT_ID=hrlkjnfdlkjnfdknfdlkdfjnvdfdy
+ACCESS_TOKEN=g0d7i7xnuvj8hdsjfsorh25i255mg0d7i
+```
+
+Now running the products.php file for the final time, you should get a result!
+
+```bash
+jarrod.swift:~/test-client $ php8 src/products.php 
+There were 250 fetched!
+```
