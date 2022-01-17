@@ -4,6 +4,8 @@ This is a very basic setup for using the BigCommerce V3 API client. It will cove
 
 If you want documentation about specific endpoints, view the [BigCommerce API Reference](https://developer.bigcommerce.com/api/v3/). If you're looking for the documentation for this library, see the [client documentation](https://aligent.github.io/bigcommerce-v3-api-php-client/).
 
+If you can't be bothered copying the steps here, there's a reference git repo here: https://github.com/jswift/bigcommerce-api-demo-app.
+
 ## Before You Get Started
 
 Prerequisites for running this tutorial:
@@ -149,3 +151,6 @@ Now running the products.php file for the final time, you should get a result!
 jarrod.swift:~/test-client $ php8 src/products.php 
 There were 250 fetched!
 ```
+
+If you are interested in seeing the full implementation of this tutorial, it's available on github at [jswift/bigcommerce-api-demo-app](https://github.com/jswift/bigcommerce-api-demo-app).
+
