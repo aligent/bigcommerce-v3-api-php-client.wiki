@@ -1,4 +1,6 @@
-A basic setup for using the BigCommerce V3 API client. 
+## Introduction
+
+This is a very basic setup for using the BigCommerce V3 API client. It will cover setting up a simple composer-based PHP command-line project and using it to query the BigCommerce API.
 
 If you want documentation about specific endpoints, view the [BigCommerce API Reference](https://developer.bigcommerce.com/api/v3/). If you're looking for the documentation for this library, see the [client documentation](https://aligent.github.io/bigcommerce-v3-api-php-client/).
 
