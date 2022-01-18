@@ -155,7 +155,7 @@ ACCESS_TOKEN=g0d7i7xnuvj8hdsjfsorh25i255mg0d7i
 Now running the products.php file for the final time, you should get a result! This will be limited by the page size of the request, so if you have more than 250 products don't be alarmed -- that's the default page size!
 
 ```bash
-jarrod.swift:~/test-client $ php8 src/products.php 
+jarrod.swift:~/test-client $ php src/products.php 
 There were 250 fetched!
 ```
 
